@@ -36,7 +36,8 @@ def parse_time(text):
 
 def latest(logs, k):
     """Trả về k lượt gần nhất, mới nhất trước."""
-    if k <= 0:\n        return []\n    return [log[:] for log in logs[-k:][::-1]]
+    if k <= 0:
+        return []\n    return [log[:] for log in logs[-k:][::-1]]
 
 
 def add_swipe(logs, card, time_text):
