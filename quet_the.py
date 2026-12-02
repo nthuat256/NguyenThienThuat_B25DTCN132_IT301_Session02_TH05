@@ -25,7 +25,7 @@ def to_text(minute):
 def parse_time(text):
     """Đổi HH:MM thành phút từ 00:00."""
     text = text.strip()
-    if len(text) != 5 or text[2] != ":" or not text[:2].isdigit() or not text[3:].isdigit():
+    if len(text) != 5 or text[2] != ":" or any(char not in "0123456789" for char in text[:2] + text[3:]:
         raise ValueError("Giờ quẹt phải có dạng HH:MM từ 00:00 đến 23:59")
     hour = int(text[:2])
     minute = int(text[3:])
@@ -36,13 +36,13 @@ def parse_time(text):
 
 def latest(logs, k):
     """Trả về k lượt gần nhất, mới nhất trước."""
-    return [log[:] for log in logs[-k:][::-1]]
+    if k <= 0:\n        return []\n    return [log[:] for log in logs[-k:][::-1]]
 
 
 def add_swipe(logs, card, time_text):
     """Kiểm tra toàn bộ dữ liệu trước khi thêm lượt."""
     card = card.strip().upper()
-    if len(card) != 6 or not card.startswith("VT") or not card[2:].isdigit():
+    if len(card) != 6 or not card.startswith("VT") or any(char not in "0123456789" for char in card[2:]):
         raise ValueError("Mã thẻ phải gồm VT và 4 chữ số")
     minute = parse_time(time_text)
     if logs and minute < logs[-1][1]:
