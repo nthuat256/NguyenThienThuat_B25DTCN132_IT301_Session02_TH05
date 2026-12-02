@@ -25,7 +25,7 @@ def to_text(minute):
 def parse_time(text):
     """Đổi HH:MM thành phút từ 00:00."""
     text = text.strip()
-    if len(text) != 5 or text[2] != ":" or any(char not in "0123456789" for char in text[:2] + text[3:]:
+    if len(text) != 5 or text[2] != ":" or any(char not in "0123456789" for char in text[:2] + text[3:]):
         raise ValueError("Giờ quẹt phải có dạng HH:MM từ 00:00 đến 23:59")
     hour = int(text[:2])
     minute = int(text[3:])
